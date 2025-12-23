@@ -17,22 +17,23 @@ class ExamityClient::Appointment
 
 
   def self.from_examity_api(json)
-    self.new(id: json["transactionId"],
-             course_id: json["courseId"],
-             course_name: json["courseName"],
-             exam_id: json["examId"],
-             exam_name: json["examName"],
-             url: json["examURL"],
-             duration_in_minutes: json["examDuration"],
-             password: json["examPassword"],
-             username: json["examUserName"],
-             time_zone: json["timeZone"],
-             date: json["examDate"] || json["appointmentDate"],
-             instructions: json["examInstruction"],
-             status: json["examStatus"] || json["status"],
-             level: json["examLevel"],
-             flags: json["flaginfo"],
-            )
+    self.new({
+      id: json["transactionId"],
+      course_id: json["courseId"],
+      course_name: json["courseName"],
+      exam_id: json["examId"],
+      exam_name: json["examName"],
+      url: json["examURL"],
+      duration_in_minutes: json["examDuration"],
+      password: json["examPassword"],
+      username: json["examUserName"],
+      time_zone: json["timeZone"],
+      date: json["examDate"] || json["appointmentDate"],
+      instructions: json["examInstruction"],
+      status: json["examStatus"] || json["status"],
+      level: json["examLevel"],
+      flags: json["flaginfo"],
+    })
   end
 
   def initialize(opts = {})
