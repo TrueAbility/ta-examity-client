@@ -8,14 +8,15 @@ class ExamityClient::User
                 :time_zone
 
   def self.from_examity_api(json)
-    ExamityClient::User.new(id: json["userId"],
-             first_name: json["firstName"],
-             last_name: json["lastName"],
-             email: json["emailAddress"],
-             phone_number: json["phoneNumber"],
-             profile_completed: json["profile_completed"],
-             time_zone: json["timezone"]
-            )
+    ExamityClient::User.new({
+      id: json["userId"],
+      first_name: json["firstName"],
+      last_name: json["lastName"],
+      email: json["emailAddress"],
+      phone_number: json["phoneNumber"],
+      profile_completed: json["profile_completed"],
+      time_zone: json["timezone"]
+    })
   end
 
   def initialize(opts = {})
