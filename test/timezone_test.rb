@@ -7,10 +7,10 @@ class ExamityClient::TimezoneTest < Minitest::Test
 
   def setup
     Capybara::Discoball.spin(ExamityClient::TestApiServer) do |server|
-      config = ExamityClient::Configuration.new(
+      config = ExamityClient::Configuration.new({
         base_url: server.url,
         client_id: "my client id",
-        secret_key: "my secret")
+        secret_key: "my secret"})
 
       @client = ExamityClient::Client.new(config)
     end
